@@ -7,15 +7,20 @@ def extract_all_emails(data:TextIOWrapper):
     for line in data.readlines():
         if '@' in line:
             emails.append(line.rstrip())
-    
+
     return emails
 
 #THIS DOESNT FIND EVERYONE
 def get_info_from_email(emails:list[str], df:DataFrame) -> list[DataFrame]:
     
     lines = []
+    seen = []
 
     for email in emails:
+        if email in seen:
+            print(email)
+            exit()
+        seen.append(email)
         try:
             line = df.loc[df['email'] == email]
             lines.append(line)
